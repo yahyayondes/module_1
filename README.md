@@ -44,38 +44,24 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 python src/video_generator.py
-python src/video_isleyici.py data/test_video.mp4 --out_dir cikti/venv
-python src/video_isleyici.py data/test_video.mp4 --out_dir cikti/venv --show
+python src/video_processor.py data/test_video.mp4 --out_dir output/venv
+python src/video_processor.py data/test_video.mp4 --out_dir output/venv --show
 ```
 
 **Docker'da:**
 ```bash
 docker build -t hls101:0.1 .
-mkdir -p cikti/docker
+mkdir -p output/docker
 
 docker run --rm \
   --user "$(id -u):$(id -g)" \
   -v "$PWD/data:/app/data:ro" \
-  -v "$PWD/cikti:/app/cikti" \
-  hls101:0.1 data/test_video.mp4 --out_dir cikti/docker
+  -v "$PWD/output:/app/output" \
+  hls101:0.1 data/test_video.mp4 --out_dir output/docker
 ```
 
 **İki ortamı karşılaştırma:**
 ```bash
-diff cikti/venv/stats.csv cikti/docker/stats.csv && echo "AYNI"
-```
-
-## Klasör yapısı
-
-```
-module_1/
-├── src/
-│   ├── video_generator.py   # test videosu üretir
-│   └── video_isleyici.py    # gri video + CSV istatistik
-├── data/                    # ham video (git'e eklenmez)
-├── cikti/                   # çıktılar (git'e eklenmez)
-├── requirements.txt
-├── Dockerfile
-└── .dockerignore
+diff output/venv/stats.csv output/docker/stats.csv && echo "AYNI"
 ```
 
