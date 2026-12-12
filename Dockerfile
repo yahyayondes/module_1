@@ -15,4 +15,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 
 # Konteyner çalışınca bu komut çalışır; docker run'a verdiğin argümanlar sonuna eklenir.
-ENTRYPOINT ["python", "src/video_isleyici.py"]
+ENTRYPOINT ["python", "src/video_processor.py"]
